@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier Poterie</title>
+<meta name="description" content="Suivez vos pièces de poterie, du façonnage à la cuisson, vos émaux et vos terres.">
+<meta name="theme-color" content="#b5643c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Poterie">
+<style>
+:root{
+  --bg:#f7f2ec;--card:#fffdfa;--ink:#2b211b;--muted:#7d6e63;--line:#e7ddd2;
+  --accent:#b5643c;--accent-ink:#fff;--soft:#f0e4d8;--danger:#b3261e;
+  --s-faconnage:#8c6a4f;--s-sechage:#c19a6b;--s-biscuit:#d98b5f;--s-emaillage:#4f7cac;--s-cuisson:#c0392b;--s-termine:#3f8f5a;--s-casse:#8a8a8a;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1c1714;--card:#262019;--ink:#f3ebe3;--muted:#b3a497;--line:#3a3129;--soft:#33291f;--accent:#d98257;
+}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:24px;letter-spacing:-.02em}
+header .row{display:flex;align-items:center;gap:8px}
+header .row h1{flex:1}
+main{padding:12px 16px;max-width:900px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:10px 14px;background:var(--soft);font-weight:600}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid var(--danger)}
+.btn.small{padding:6px 10px;font-size:14px}
+.icon-btn{border:0;background:transparent;font-size:22px;padding:6px;border-radius:10px}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;width:100%}
+textarea{min-height:80px;resize:vertical}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 4px;font-weight:600}
+.search{display:flex;gap:8px;margin-top:10px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;display:block;width:100%}
+.card .ph{aspect-ratio:1;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;font-size:42px;color:var(--muted)}
+.card .bd{padding:10px}
+.card .t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .m{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;color:#fff}
+.list .item{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px;width:100%;text-align:left}
+.swatch{width:44px;height:44px;border-radius:50%;flex:none;border:1px solid var(--line);background:var(--soft) center/cover}
+.item .grow{flex:1;min-width:0}
+.empty{text-align:center;color:var(--muted);padding:48px 16px}
+.empty .big{font-size:56px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{flex:1;border:0;background:transparent;padding:8px 0 10px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button span{font-size:22px;line-height:1}
+nav.tabs button.on{color:var(--accent);font-weight:700}
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:7;width:58px;height:58px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:32px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.sheet{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;padding-bottom:calc(24px + env(safe-area-inset-bottom));animation:up .2s ease}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+.sheet header{display:flex;align-items:center;gap:8px}
+.sheet header h2{flex:1;margin:0;font-size:18px;text-align:center}
+.photos{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.photos .p{flex:none;width:120px;height:120px;border-radius:12px;background:var(--soft) center/cover;position:relative;border:0}
+.photos .p small{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:1px 6px;font-size:11px}
+.photos .add{display:grid;place-items:center;font-size:30px;color:var(--muted);border:2px dashed var(--line);background:transparent}
+.timeline{display:flex;gap:4px;margin:12px 0}
+.timeline div{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.stagebar{display:flex;flex-wrap:wrap;gap:6px}
+.stagebar .chip.on{color:#fff}
+.hist{font-size:14px;color:var(--muted);margin:0;padding-left:18px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.multi{display:flex;flex-wrap:wrap;gap:6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{font-size:28px;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-bottom:16px}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:14px}
+.bar .tr{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar .tr i{display:block;height:100%}
+h3{margin:20px 0 8px;font-size:16px}
+.viewer{position:fixed;inset:0;z-index:30;background:#000;display:grid;place-items:center}
+.viewer img{max-width:100%;max-height:100%}
+.viewer .bar2{position:absolute;top:calc(10px + env(safe-area-inset-top));left:10px;right:10px;display:flex;justify-content:space-between}
+.viewer button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 12px}
+.toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:40;font-size:14px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <div class="row"><h1 id="title">Pièces</h1><button class="icon-btn hidden" id="installBtn" title="Installer">⬇️</button></div>
+  <div id="toolbar"></div>
+</header>
+<main id="main"></main>
+<button class="fab" id="fab" aria-label="Ajouter">+</button>
+<nav class="tabs">
+  <button data-tab="pieces" class="on"><span>🏺</span>Pièces</button>
+  <button data-tab="glazes"><span>🎨</span>Émaux</button>
+  <button data-tab="clays"><span>🟫</span>Terres</button>
+  <button data-tab="firings"><span>🔥</span>Cuissons</button>
+  <button data-tab="stats"><span>📊</span>Bilan</button>
+</nav>
+<input type="file" id="fileIn" accept="image/*" class="hidden">
+<input type="file" id="importIn" accept="application/json,.json" class="hidden">
+<script src="app.js"></script>
+</body>
+</html>
